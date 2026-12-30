@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل ادمین</title><link rel="stylesheet" href="../css/style.css"></head>
+<body><header><a class="logo" href="../index.html">🛍️ فروشگاه من</a>
+<nav><a href="../index.html">مشاهده فروشگاه</a><button id="logout" class="btn ghost">خروج</button></nav></header>
+<main><h1>پنل مدیریت</h1>
+<p>✅ محصولات در مرورگر ذخیره می‌شوند (localStorage). برای انتشار واقعی روی سرور، این کد پایه‌ی پروژه است.</p>
+
+<h2 id="formTitle">افزودن / ویرایش محصول</h2>
+<form id="productForm">
+<input type="hidden" id="fId">
+<input id="fName" placeholder="نام محصول *" required>
+<input id="fPrice" type="number" min="0" placeholder="قیمت (تومان) *" required>
+<input id="fOld" type="number" min="0" placeholder="قیمت قبلی (برای تخفیف)">
+<input id="fCat" placeholder="دسته‌بندی (مثلاً موبایل)">
+<input id="fStock" type="number" min="0" placeholder="موجودی">
+<input id="fImg" placeholder="آدرس عکس (URL) — خالی = خودکار">
+<textarea id="fDesc" placeholder="توضیحات محصول"></textarea>
+<button class="btn">💾 ذخیره محصول</button>
+<button type="button" id="resetForm" class="btn ghost">پاک کردن فرم</button>
+</form>
+<p id="msg" class="ok"></p>
+
+<h2>لیست محصولات</h2>
+<table class="panel-table"><thead><tr><th>عکس</th><th>نام</th><th>دسته</th><th>قیمت</th><th>موجودی</th><th>عملیات</th></tr></thead>
+<tbody id="tbody"></tbody></table>
+
+<h2>سفارش‌ها</h2><div id="orders"></div>
+<button id="resetData" class="btn danger">↺ برگرداندن محصولات نمونه</button>
+</main>
+<script src="../js/store.js"></script><script>
+if(sessionStorage.getItem('shopAdmin')!=='1') location.href='login.html';
+const $=id=>document.getElementById(id);
+function render(){
+ const list=loadProducts();
+ $('tbody').innerHTML=list.map(p=>`<tr><td><img src="${esc(p.img)}"></td><td>${esc(p.name)}</td><td>${esc(p.category||'-')}</td><td>${fmt(p.price)}</td><td>${p.stock}</td>
+ <td><button class="btn" onclick="edit(${p.id})">ویرایش</button> <button class="btn danger" onclick="del(${p.id})">حذف</button></td></tr>`).join('')||'<tr><td colspan="6">محصولی نیست</td></tr>';
+ const orders=loadOrders();
+ $('orders').innerHTML=orders.length?orders.map(o=>`<p>🧾 #${o.id} — ${esc(o.name)} (${esc(o.phone)}) — ${fmt(o.total)} — ${esc(o.date)}</p>`).join(''):'<p>هنوز سفارشی ثبت نشده است.</p>';
+}
+function edit(id){const p=loadProducts().find(x=>x.id===id); if(!p)return;
+ $('fId').value=p.id;$('fName').value=p.name;$('fPrice').value=p.price;$('fOld').value=p.oldPrice||'';$('fCat').value=p.category||'';$('fStock').value=p.stock;$('fImg').value=p.img||'';$('fDesc').value=p.desc||'';$('formTitle').textContent='ویرایش محصول';window.scrollTo(0,0);}
+function del(id){if(confirm('این محصول حذف شود؟')){saveProducts(loadProducts().filter(x=>x.id!==id));render();}}
+$('productForm').onsubmit=e=>{e.preventDefault();const list=loadProducts();const id=$('fId').value;
+ const data={name:$('fName').value.trim(),price:+$('fPrice').value,oldPrice:+$('fOld').value||0,category:$('fCat').value.trim(),stock:+$('fStock').value||0,img:$('fImg').value.trim(),desc:$('fDesc').value.trim()};
+ if(id){const i=list.findIndex(x=>x.id==id);list[i]={...list[i],...data};}else list.unshift({id:Date.now(),...data});
+ saveProducts(list);e.target.reset();$('formTitle').textContent='افزودن محصول';$('msg').textContent='✅ ذخیره شد';render();};
+$('resetForm').onclick=()=>{$('productForm').reset();$('formTitle').textContent='افزودن محصول جدید';};
+$('resetData').onclick=()=>{if(confirm('محصولات نمونه برگردند؟')){localStorage.removeItem(KEY);localStorage.removeItem(ORD_KEY);render();}};
+$('logout').onclick=()=>{sessionStorage.removeItem('shopAdmin');location.href='login.html';};
+render();
+</script></body></html>

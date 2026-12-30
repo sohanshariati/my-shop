@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فروشگاه من — خانه</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">🛍️ فروشگاه من</a>
+  <nav>
+    <input id="search" type="search" placeholder="جستجوی کالا...">
+    <select id="categoryFilter"><option value="">همه دسته‌ها</option></select>
+    <a href="admin/login.html">ورود ادمین</a>
+    <button id="cartBtn" class="cart-btn">🛒 سبد خرید <span id="cartCount">0</span></button>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>به فروشگاه مهدیه و دوستش خوش آمدید</h1>
+    <p>خرید آسان، سریع و مطمئن — محصولات را ببینید و به سبد خرید اضافه کنید.</p>
+  </section>
+  <section id="products" class="grid"></section>
+  <p id="empty" class="empty" hidden>محصولی پیدا نشد.</p>
+</main>
+<footer>© فروشگاه من — ساخته‌شده با HTML, CSS, JavaScript</footer>
+
+<aside id="cartDrawer" class="drawer" hidden>
+  <h2>سبد خرید</h2>
+  <div id="cartItems"></div>
+  <p id="cartEmpty">سبد خرید خالی است.</p>
+  <p>جمع کل: <b id="cartTotal">0 تومان</b></p>
+  <button id="checkoutBtn" class="btn">ثبت سفارش</button>
+  <button id="closeCart" class="btn ghost">بستن</button>
+</aside>
+
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

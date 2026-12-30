@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#f6f7f9;color:#222}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;padding:14px 20px;box-shadow:0 2px 8px #0001;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:bold;text-decoration:none;color:#222}
+nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;color:#2563eb}
+input,select,textarea{padding:9px 11px;border:1px solid #ccc;border-radius:8px;font-family:inherit}
+main{max-width:1150px;margin:auto;padding:20px}
+.hero{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;border-radius:16px;padding:34px;text-align:center;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0001}
+.card img{width:100%;height:180px;object-fit:cover;background:#e5e7eb}
+.card .body{padding:14px}
+.price{color:#059669;font-weight:bold}
+.old{text-decoration:line-through;color:#999;font-size:13px;margin-inline-start:6px}
+.btn{background:#2563eb;color:#fff;border:0;padding:10px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
+.btn:hover{opacity:.9}
+.btn.ghost{background:#fff;color:#222;border:1px solid #ccc}
+.btn.danger{background:#dc2626}
+.cart-btn{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:9px;cursor:pointer}
+.drawer{position:fixed;top:0;left:0;height:100%;width:min(380px,92vw);background:#fff;box-shadow:2px 0 20px #0003;padding:20px;overflow:auto}
+.drawer .item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
+footer{text-align:center;color:#777;padding:28px}
+.empty{text-align:center;color:#777;padding:40px}
+form{display:grid;gap:12px;max-width:520px}
+.panel-table{width:100%;border-collapse:collapse;background:#fff}
+.panel-table th,.panel-table td{border:1px solid #e5e7eb;padding:10px;text-align:right}
+.panel-table img{width:52px;height:42px;object-fit:cover;border-radius:6px}
+.login-wrap{max-width:400px;margin:60px auto;background:#fff;padding:28px;border-radius:16px;box-shadow:0 4px 20px #0002}
+.error{color:#dc2626}.ok{color:#059669}
+@media(max-width:640px){.hero{padding:22px}header{justify-content:center}}

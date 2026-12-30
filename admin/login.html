@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورود ادمین</title><link rel="stylesheet" href="../css/style.css"></head>
+<body><div class="login-wrap"><h2>🔐 ورود مدیریت</h2>
+<p>نام کاربری: <b>admin</b> | رمز عبور: <b>1234</b></p>
+<form id="loginForm">
+<input id="u" placeholder="نام کاربری" required>
+<input id="p" type="password" placeholder="رمز عبور" required>
+<button class="btn">ورود</button><p id="msg" class="error"></p>
+</form><p><a href="../index.html">← برگشت به فروشگاه</a></p></div>
+<script>
+document.getElementById('loginForm').onsubmit=e=>{e.preventDefault();
+ const u=document.getElementById('u').value,p=document.getElementById('p').value;
+ if(u==='admin'&&p==='1234'){sessionStorage.setItem('shopAdmin','1');location.href='admin.html';}
+ else document.getElementById('msg').textContent='نام کاربری یا رمز عبور اشتباه است';};
+</script></body></html>
